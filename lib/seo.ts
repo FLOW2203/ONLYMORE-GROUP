@@ -71,12 +71,18 @@ export function getOrganizationSchema() {
     "@type": "Organization",
     "@id": ORG_ID,
     name: "ONLYMORE Group",
-    legalName: "ONLYMORE Group SAS",
+    legalName: "ONLYMORE SAS",
+    alternateName: ["ONLYMORE", "ONLYMORE GROUP"],
+    identifier: {
+      "@type": "PropertyValue",
+      propertyID: "SIREN",
+      value: "131067548",
+    },
     url: BASE_URL,
     logo: `${BASE_URL}/logo%20onlymore%20HD.png`,
     image: `${BASE_URL}/logo%20onlymore%20HD.png`,
     description:
-      "Holding francaise d'economie sociale et solidaire qui transforme l'industrie sportive en revenu universel local. Mission : reduire la pauvrete. 4 piliers + 1 fondation, double circulation monetaire pro/particulier.",
+      "ONLYMORE est une holding mutualiste française, AI-native, qui se positionne comme le 5e pilier du revenu universel. Holding d'économie sociale et solidaire qui transforme l'industrie sportive en revenu universel local.",
     slogan: "Optimisons vos oeuvres.",
     foundingDate: "2023",
     foundingLocation: {
@@ -92,8 +98,10 @@ export function getOrganizationSchema() {
     },
     founder: {
       "@type": "Person",
+      "@id": `${BASE_URL}/#person-florent`,
       name: "Florent Gibert",
       jobTitle: "Founder & CEO",
+      sameAs: ["https://www.linkedin.com/in/florent-gibert-71bb1b184/"],
     },
     address: {
       "@type": "PostalAddress",
@@ -103,9 +111,11 @@ export function getOrganizationSchema() {
       addressCountry: "FR",
     },
     sameAs: [
-      "https://www.linkedin.com/company/onlymore-group",
-      "https://colhybri.com",
-      "https://crownium.club",
+      "https://www.linkedin.com/company/103225116/",
+      "https://www.facebook.com/115722278085261",
+      "https://www.instagram.com/onlymore.group/",
+      "https://x.com/Florentgibert",
+      "https://www.pinterest.com/onlymore2024/",
     ],
     contactPoint: [
       {
@@ -146,9 +156,9 @@ export function getOrganizationSchema() {
     award: "EU Parliament Resolution P10_TA(2025)0212, 552 votes, 86.4%",
     areaServed: ["Europe", "Americas", "Asia-Pacific"],
     subOrganization: [
-      { "@type": "Organization", name: "COLHYBRI", url: "https://colhybri.com" },
-      { "@type": "Organization", name: "CROWNIUM", url: "https://crownium.club" },
-      { "@type": "Organization", name: "DOJUKU SHINGI", url: `${BASE_URL}/fr/dojuku-shingi` },
+      { "@type": "Organization", "@id": "https://www.colhybri.com/#organization", name: "COLHYBRI", url: "https://www.colhybri.com/" },
+      { "@type": "Organization", "@id": "https://www.crownium.club/#organization", name: "CROWNIUM", url: "https://www.crownium.club/" },
+      { "@type": "Organization", "@id": "https://www.dojuku-shingi.com/#organization", name: "DOJUKU SHINGI", url: "https://www.dojuku-shingi.com/" },
       { "@type": "Organization", name: "ONLYMORE FINANCE", url: `${BASE_URL}/fr/onlymore-finance` },
       { "@type": "Organization", name: "PLUMAYA Editions", url: `${BASE_URL}/fr/plumaya` },
     ],
@@ -233,7 +243,7 @@ export function getDefaultTeamSchemas() {
       name: "Florent Gibert",
       jobTitle: "Founder & CEO, ONLYMORE Group",
       image: `${BASE_URL}/images/florent_400.jpg`,
-      sameAs: ["https://www.linkedin.com/in/florent-gibert"],
+      sameAs: ["https://www.linkedin.com/in/florent-gibert-71bb1b184/"],
       description:
         "Autodidacte, ex-BTP et livraison. Base a Rodilhan, Occitanie (racines marseillaises cote mere). Fondateur d'ONLYMORE Group, architecte de l'infrastructure mutualiste.",
     }),
