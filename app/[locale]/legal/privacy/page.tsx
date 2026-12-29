@@ -111,7 +111,7 @@ export default async function LegalPrivacyPage({
               </h2>
               <p className="mb-3">{p.social_intro || "Lorsque vous commentez une publication Instagram de l'un de nos comptes (onlymore.group, colhybri.vision, crownium.club, dojukushingi) avec un mot-clé annoncé, notre application « ONLYMORE Group Publication » vous envoie automatiquement un message privé contenant le lien que vous avez demandé."}</p>
               <ul className="list-disc pl-6 space-y-2">
-                <li>{p.social_1 || "Données traitées : votre pseudo Instagram, le contenu du commentaire (lu pour y repérer le mot-clé, sans être conservé), le mot-clé utilisé et la date."}</li>
+                <li>{p.social_1 || "Données traitées : votre pseudo Instagram, le contenu du commentaire (lu pour y repérer le mot-clé, sans être conservé), le mot-clé utilisé, l'identifiant du commentaire et la date."}</li>
                 <li>{p.social_2 || "Si vous vous inscrivez ensuite au Cercle ONLYMORE : prénom, adresse e-mail, profil choisi et, si vous l'indiquez, votre club."}</li>
                 <li>{p.social_3 || "Finalité et base légale : répondre à votre demande (intérêt légitime) puis, pour l'inscription, vous envoyer des informations sur la communauté (consentement)."}</li>
                 <li>{p.social_4 || "Conservation : jusqu'à votre désinscription ou votre demande de suppression, et au plus 3 ans après le dernier contact."}</li>

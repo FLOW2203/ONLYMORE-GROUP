@@ -1,0 +1,28 @@
+name: Lecture des commentaires Instagram
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+
+concurrency:
+  group: lecture-commentaires
+  cancel-in-progress: false
+
+jobs:
+  lire:
+    if: github.repository == 'FLOW2203/ONLYMORE-GROUP' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Demander au site de lire les commentaires
+        run: |
+          JETON=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://www.onlymore.group" | jq -r .value)
+          echo "::add-mask::$JETON"
+          curl -sS --fail-with-body --max-time 90 -X POST \
+            -H "Authorization: Bearer $JETON" https://www.onlymore.group/api/ig-poll | jq .
+        shell: bash

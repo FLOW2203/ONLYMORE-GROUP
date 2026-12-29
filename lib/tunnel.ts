@@ -45,13 +45,14 @@ export function normalize(text: string): string {
     .toUpperCase();
 }
 
-// Renvoie le premier mot-cle trouve comme mot entier dans le commentaire.
+// Renvoie le mot-cle si le commentaire ne contient que lui (emojis, ponctuation, # et
+// @mentions ignores). « Quel beau club ! » ne declenche donc rien.
 export function detectKeyword(text: string): string | null {
-  const words = normalize(text).split(/[^A-Z0-9]+/).filter(Boolean);
-  for (const w of words) {
-    if (KEYWORDS[w]) return w;
-  }
-  return null;
+  const words = normalize(text.replace(/@[\w.]+/g, " "))
+    .split(new RegExp("[^\\p{L}\\p{N}]+", "u"))
+    .filter(Boolean);
+  const [kw] = words;
+  return kw && Object.hasOwn(KEYWORDS, kw) && words.every((w) => w === kw) ? kw : null;
 }
 
 // Aiguillage du profil choisi sur /cercle vers l'entite qui le concerne.
