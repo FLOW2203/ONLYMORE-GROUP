@@ -48,6 +48,7 @@ export interface ContactInput {
   langue?: string;
   statut: "Nouveau" | "DM envoyé" | "Inscrit" | "Désinscrit";
   consentement?: boolean;
+  commentaireId?: string;
 }
 
 function toProps(c: ContactInput): Props {
@@ -61,6 +62,7 @@ function toProps(c: ContactInput): Props {
   if (c.pseudo) p["Pseudo réseau"] = text(c.pseudo);
   if (c.club) p["Club"] = text(c.club);
   if (c.postUrl) p["Post d'origine"] = { url: c.postUrl };
+  if (c.commentaireId) p["ID commentaire"] = text(c.commentaireId);
   if (c.langue) p["Langue"] = select(c.langue);
   if (c.consentement) {
     p["Consentement RGPD"] = { checkbox: true };
@@ -92,4 +94,13 @@ export async function findPendingByPseudo(pseudo: string): Promise<string | null
 
 export async function updateContact(pageId: string, c: ContactInput) {
   return notion(`/pages/${pageId}`, "PATCH", { properties: toProps(c) });
+}
+
+// Vrai si un DM a deja ete envoye pour ce commentaire.
+export async function commentAlreadyHandled(commentId: string): Promise<boolean> {
+  const r = await notion(`/databases/${dbId()}/query`, "POST", {
+    page_size: 1,
+    filter: { property: "ID commentaire", rich_text: { equals: commentId } },
+  });
+  return (r.results?.length ?? 0) > 0;
 }
