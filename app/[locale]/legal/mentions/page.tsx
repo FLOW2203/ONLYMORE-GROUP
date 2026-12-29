@@ -64,7 +64,7 @@ export default async function LegalMentionsPage({
                 <li>{p.form || "Forme juridique"}: SAS</li>
                 <li>SIREN: 131 067 548</li>
                 <li>RCS: Nîmes 131 067 548</li>
-                <li>{p.address || "Siège social"}: 30230 Rodilhan, France</li>
+                <li>{p.address || "Siège social"}: 13 rue de Gascogne, Appartement 13, 30230 Rodilhan, France</li>
                 <li>{p.director || "Directeur de la publication"}: Florent Gibert</li>
                 <li>{p.contact || "Contact"}: <a href="mailto:florent@onlymore.group" className="text-gold hover:underline">florent@onlymore.group</a></li>
               </ul>
