@@ -51,7 +51,7 @@ export default async function LegalMentionsPage({
             {p.title || "Mentions légales"}
           </h1>
           <p className="font-body text-sm text-warm-white/50 mb-12">
-            {common.updated || "Mise à jour"}: 19/04/2026
+            {common.updated || "Mise à jour"}: 29/12/2026
           </p>
 
           <div className="space-y-10 font-body text-warm-white/80 leading-relaxed">
@@ -62,11 +62,10 @@ export default async function LegalMentionsPage({
               <ul className="space-y-1.5 list-none pl-0">
                 <li><strong className="text-warm-white">ONLYMORE Group</strong></li>
                 <li>{p.form || "Forme juridique"}: SAS</li>
-                <li>SIREN: {"{{SIREN}}"}</li>
-                <li>{p.capital || "Capital social"}: {"{{CAPITAL}}"}</li>
-                <li>RCS: {"{{NUMERO_RCS}}"}</li>
-                <li>{p.address || "Siège social"}: {"{{ADRESSE_COMPLETE}}"}</li>
-                <li>{p.director || "Directeur de la publication"}: {"{{DIRECTEUR_PUBLICATION}}"}</li>
+                <li>SIREN: 131 067 548</li>
+                <li>RCS: Nîmes 131 067 548</li>
+                <li>{p.address || "Siège social"}: 13 rue de Gascogne, Appartement 13, 30230 Rodilhan, France</li>
+                <li>{p.director || "Directeur de la publication"}: Florent Gibert</li>
                 <li>{p.contact || "Contact"}: <a href="mailto:florent@onlymore.group" className="text-gold hover:underline">florent@onlymore.group</a></li>
               </ul>
             </section>

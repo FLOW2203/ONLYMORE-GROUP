@@ -51,7 +51,7 @@ export default async function LegalPrivacyPage({
             {p.title || "Politique de confidentialité"}
           </h1>
           <p className="font-body text-sm text-warm-white/50 mb-12">
-            {common.updated || "Mise à jour"}: 19/04/2026 · {p.rgpd_notice || "Conforme au Règlement Général sur la Protection des Données (RGPD) et à la Loi Informatique et Libertés."}
+            {common.updated || "Mise à jour"}: 29/12/2026 · {p.rgpd_notice || "Conforme au Règlement Général sur la Protection des Données (RGPD) et à la Loi Informatique et Libertés."}
           </p>
 
           <div className="space-y-10 font-body text-warm-white/80 leading-relaxed">
@@ -60,7 +60,7 @@ export default async function LegalPrivacyPage({
                 {p.controller_title || "Responsable du traitement"}
               </h2>
               <p>
-                {p.controller_body || "Le responsable de traitement est ONLYMORE Group, SAS immatriculée au RCS sous le numéro"} {"{{NUMERO_RCS}}"}, {p.controller_address || "dont le siège social est situé"} {"{{ADRESSE_COMPLETE}}"}.
+                {p.controller_body || "Le responsable de traitement est ONLYMORE Group, SAS immatriculée au RCS sous le numéro"} 131 067 548 (RCS Nîmes), {p.controller_address || "dont le siège social est situé"} 30230 Rodilhan, France.
               </p>
               <p className="mt-2">
                 {p.dpo || "Contact Délégué à la protection des données (DPO)"}: <a href="mailto:privacy@onlymore.group" className="text-gold hover:underline">privacy@onlymore.group</a>
@@ -105,6 +105,23 @@ export default async function LegalPrivacyPage({
               </ul>
             </section>
 
+            <section id="instagram">
+              <h2 className="font-display text-xl text-gold mb-3">
+                {p.social_title || "Cercle ONLYMORE et messages Instagram"}
+              </h2>
+              <p className="mb-3">{p.social_intro || "Lorsque vous commentez une publication Instagram de l'un de nos comptes (onlymore.group, colhybri.vision, crownium.club, dojukushingi) avec un mot-clé annoncé, notre application « ONLYMORE Group Publication » vous envoie automatiquement un message privé contenant le lien que vous avez demandé."}</p>
+              <ul className="list-disc pl-6 space-y-2">
+                <li>{p.social_1 || "Données traitées : votre pseudo Instagram, le contenu du commentaire (lu pour y repérer le mot-clé, sans être conservé), le mot-clé utilisé et la date."}</li>
+                <li>{p.social_2 || "Si vous vous inscrivez ensuite au Cercle ONLYMORE : prénom, adresse e-mail, profil choisi et, si vous l'indiquez, votre club."}</li>
+                <li>{p.social_3 || "Finalité et base légale : répondre à votre demande (intérêt légitime) puis, pour l'inscription, vous envoyer des informations sur la communauté (consentement)."}</li>
+                <li>{p.social_4 || "Conservation : jusqu'à votre désinscription ou votre demande de suppression, et au plus 3 ans après le dernier contact."}</li>
+                <li>{p.social_5 || "Ces données ne sont ni vendues ni utilisées à des fins publicitaires par des tiers."}</li>
+              </ul>
+              <p className="mt-3">
+                {p.social_delete || "Pour faire supprimer vos données, y compris votre pseudo Instagram, écrivez avec l'objet « Suppression de mes données » à"} <a href="mailto:florent@onlymore.group" className="text-gold hover:underline">florent@onlymore.group</a>.
+              </p>
+            </section>
+
             <section>
               <h2 className="font-display text-xl text-gold mb-3">
                 {p.retention_title || "Durées de conservation"}
@@ -124,10 +141,12 @@ export default async function LegalPrivacyPage({
               </h2>
               <p className="mb-3">{p.recipients_intro || "Vos données sont accessibles uniquement aux personnes habilitées d'ONLYMORE Group et à nos sous-traitants techniques :"}</p>
               <ul className="list-disc pl-6 space-y-2">
-                <li>{p.recipient_1 || "Vercel Inc. (hébergement, région eu-west-3 Paris)"}</li>
+                <li>{p.recipient_1 || "Vercel Inc. (hébergement et exécution du site, États-Unis)"}</li>
                 <li>{p.recipient_2 || "Plausible Analytics (mesure d'audience, serveurs UE, sans cookie)"}</li>
                 <li>{p.recipient_3 || "Calendly (prise de rendez-vous, uniquement si vous y consentez)"}</li>
                 <li>{p.recipient_4 || "Cloudflare Turnstile (anti-spam sur formulaires, sans cookie de traçage)"}</li>
+                <li>{p.recipient_5 || "Notion Labs, Inc. (base de contacts du Cercle ONLYMORE, États-Unis)"}</li>
+                <li>{p.recipient_6 || "Meta Platforms (Instagram : réception des commentaires et envoi des messages privés)"}</li>
               </ul>
             </section>
 
@@ -136,7 +155,7 @@ export default async function LegalPrivacyPage({
                 {p.transfers_title || "Transferts hors UE"}
               </h2>
               <p>
-                {p.transfers_body || "Les données hébergées sur Vercel sont stockées dans la région eu-west-3 (Paris). Aucun transfert de données personnelles hors de l'Espace économique européen n'est effectué sans garanties appropriées (clauses contractuelles types de la Commission européenne)."}
+                {p.transfers_body || "Certains de nos sous-traitants (Vercel, Notion, Meta) peuvent traiter des données aux États-Unis. Ces transferts sont encadrés par les garanties prévues par le RGPD, notamment les clauses contractuelles types de la Commission européenne."}
               </p>
             </section>
 
